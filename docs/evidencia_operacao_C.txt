@@ -1,0 +1,15 @@
+﻿[OPERACAO] Recebimento de R$ 1.200,00 de um cliente, referente a uma duplicata, depositado na conta bancária.
+[PLANO] 1. Consultar o plano de contas para obter os códigos das contas de recebimento de duplicata, conta bancária e receita.
+[PLANO] 2. Registrar o lançamento com débito na conta bancária, crédito na conta de recebimento de duplicata, valor de R$ 1.200,00, histórico e justificativa.
+[PLANO] 3. Finalizar o registro do lançamento.
+[ITERACAO] 1/8
+[FERRAMENTA] consultar_plano_de_contas {'termo': 'duplicata'}
+[RESULTADO] 1.1.3 | Clientes (duplicatas a receber) | Ativo
+[ITERACAO] 2/8
+[FERRAMENTA] consultar_plano_de_contas {'termo': 'banco'}
+[RESULTADO] 1.1.2 | Bancos conta movimento | Ativo
+[ITERACAO] 3/8
+[FERRAMENTA] registrar_lancamento {'conta_credito': '1.1.3', 'conta_debito': '1.1.2', 'historico': 'Recebimento de duplicata de cliente', 'justificativa': 'Débito na conta bancária e crédito na duplicata a receber', 'valor': 1200}
+[RESULTADO] LANÇAMENTO REGISTRADO: {"debito": {"conta": "1.1.2", "nome": "Bancos conta movimento"}, "credito": {"conta": "1.1.3", "nome": "Clientes (duplicatas a receber)"}, "valor": 1200.0, "historico": "Recebimento de duplicata de cliente", "justificativa": "Débito na conta bancária e crédito na duplicata a receber"}
+[FIM] lançamento registrado e validado
+[RESULTADO FINAL] {'status': 'ok', 'lancamento': {'debito': {'conta': '1.1.2', 'nome': 'Bancos conta movimento'}, 'credito': {'conta': '1.1.3', 'nome': 'Clientes (duplicatas a receber)'}, 'valor': 1200.0, 'historico': 'Recebimento de duplicata de cliente', 'justificativa': 'Débito na conta bancária e crédito na duplicata a receber'}}

@@ -1,0 +1,15 @@
+﻿[OPERACAO] Compra de material de escritório à vista, no valor de R$ 480,00, paga em dinheiro.
+[PLANO] 1. Consultar o plano de contas para obter os códigos das contas “Material de Escritório” e “Caixa”.
+[PLANO] 2. Registrar o lançamento com débito na conta de Material de Escritório, crédito na conta de Caixa, valor de R$ 480,00, histórico “Compra de material de escritório à vista” e justificativa “Pagamento em dinheiro”.
+[PLANO] 3. Finalizar o registro do lançamento.
+[ITERACAO] 1/8
+[FERRAMENTA] consultar_plano_de_contas {'termo': 'Material de Escritório'}
+[RESULTADO] 4.1.1 | Despesa com material de escritório | Despesa
+[ITERACAO] 2/8
+[FERRAMENTA] consultar_plano_de_contas {'termo': 'Caixa'}
+[RESULTADO] 1.1.1 | Caixa | Ativo
+[ITERACAO] 3/8
+[FERRAMENTA] registrar_lancamento {'conta_credito': '1.1.1', 'conta_debito': '4.1.1', 'historico': 'Compra de material de escritório à vista', 'justificativa': 'Pagamento em dinheiro', 'valor': 480}
+[RESULTADO] LANÇAMENTO REGISTRADO: {"debito": {"conta": "4.1.1", "nome": "Despesa com material de escritório"}, "credito": {"conta": "1.1.1", "nome": "Caixa"}, "valor": 480.0, "historico": "Compra de material de escritório à vista", "justificativa": "Pagamento em dinheiro"}
+[FIM] lançamento registrado e validado
+[RESULTADO FINAL] {'status': 'ok', 'lancamento': {'debito': {'conta': '4.1.1', 'nome': 'Despesa com material de escritório'}, 'credito': {'conta': '1.1.1', 'nome': 'Caixa'}, 'valor': 480.0, 'historico': 'Compra de material de escritório à vista', 'justificativa': 'Pagamento em dinheiro'}}
